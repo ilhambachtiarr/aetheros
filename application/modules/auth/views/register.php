@@ -63,7 +63,7 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label" style="font-size:.83rem;color:var(--text-secondary);font-weight:600;">Password (Bcrypt Encrypted)</label>
+            <label class="form-label" style="font-size:.83rem;color:var(--text-secondary);font-weight:600;">Password</label>
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-lock"></i></span>
                 <input type="password" name="password" required minlength="6" placeholder="Minimal 6 karakter" class="form-control">
