@@ -104,54 +104,6 @@ AthenaOS/
 
 ---
 
-## 💻 Panduan Instalasi Lokal (Laragon / XAMPP)
-
-1. **Clone Repository**:
-   ```bash
-   git clone https://github.com/USERNAME_ANDA/AthenaOS.git
-   cd AthenaOS
-   ```
-
-2. **Setup Database**:
-   - Buat database baru bernama `athenaos_db` di MySQL/phpMyAdmin.
-   - Import file `database/athenaos_db.sql` ke dalam database tersebut.
-
-3. **Jalankan di Web Server**:
-   - Jika menggunakan Laragon, buka `http://localhost/AthenaOS/`.
-
----
-
-## 🤖 Setup CI/CD Deployment (GitHub Actions → InfinityFree)
-
-AetherOS dilengkapi dengan pipeline CI/CD otomatis via FTP:
-
-1. **Push Kode ke GitHub**:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit with CI/CD"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME_ANDA/AthenaOS.git
-   git push -u origin main
-   ```
-
-2. **Konfigurasi GitHub Secrets**:
-   Buka repository di GitHub → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
-
-   | Name | Description |
-   | :--- | :--- |
-   | `FTP_SERVER` | Host FTP InfinityFree (misal: `ftpupload.net`) |
-   | `FTP_USERNAME` | Username FTP InfinityFree (misal: `if0_42566160`) |
-   | `FTP_PASSWORD` | Password FTP / Akun InfinityFree (`Bachtiar51`) |
-   | `DB_HOST` | Host MySQL InfinityFree (`sql201.infinityfree.com`) |
-   | `DB_USER` | Username MySQL (`if0_42566160`) |
-   | `DB_PASS` | Password MySQL (`Bachtiar51`) |
-   | `DB_NAME` | Nama Database MySQL (`if0_42566160_aetheros`) |
-
-3. **Otomatisasi Live**: Setiap kali Anda melakukan `git push origin main`, GitHub Actions akan men-deploy perubahan secara otomatis ke server InfinityFree dalam ~1–2 menit!
-
----
-
 ## 📝 Lisensi
 
 Proyek ini dirilis di bawah lisensi [MIT License](license.txt).
