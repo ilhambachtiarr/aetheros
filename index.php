@@ -68,7 +68,7 @@ unset($_env_file);
  */
     define('ENVIRONMENT', isset($_SERVER['CI_ENV'])
         ? $_SERVER['CI_ENV']
-        : (getenv('DB_HOST') ? 'production' : 'development')
+        : ((defined('DB_HOST') || getenv('DB_HOST')) ? 'production' : 'development')
     );
 
 /*
