@@ -158,7 +158,7 @@ class MX_Loader extends CI_Loader
 		if ($path === FALSE) {
 			
 			parent::library($library, $params, $object_name);
-			$_alias = (!empty($object_name)) ? $object_name : $class;
+			$_alias = (!empty($object_name)) ? $object_name : strtolower(basename($library));
 			
 		} else {		
 			
