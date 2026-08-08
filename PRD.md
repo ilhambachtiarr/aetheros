@@ -26,7 +26,7 @@ Aplikasi ini bertindak sebagai mesin penyeimbang (*equilibrium engine*) yang mem
 1. **Pilar Akademik (Academic Excellence)**: Mengelola perjalanan studi **penuh 8 semester (144 SKS total)**, menjaga IPK kumulatif >= 3.90, serta mendongkrak pencapaian CPL KK1 (pemrograman web/mobile) agar melampaui target prodi yaitu 85.00 (saat ini berada di angka 84.29). Semester berjalan saat ini adalah **Semester 3 (24 SKS)**.
 2. **Pilar Karier (Career & Technical)**: Memantau konsistensi aktivitas keamanan siber (bug bounty pasca NASA Hall of Fame), progres rintisan edtech *Insight.ID*, mentoring HackClass, dan kontribusi kode di GitHub.
 3. **Pilar Reputasi (Reputation & Network)**: Mengawal progres proyek pengabdian masyarakat bersama Bu Fersellia (untuk konversi SKS) dan mengelola antrean draf konten Instagram program studi.
-4. **Pilar Energi (Energy Buffer & Defense Shield)**: Menjamin stabilitas fisik (gym/cardio dengan program latihan terjadwal untuk menaikkan berat badan, lengkap dengan tracking berat badan & foto progress) dan emosional (quality time bersama pasangan "Kunti Nafi'ah" dan Ibu) guna mencegah risiko *burnout*.
+4. **Pilar Energi (Energy Buffer & Defense Shield)**: Menjamin stabilitas fisik (gym/cardio dengan program latihan terjadwal untuk menaikkan berat badan, lengkap dengan tracking berat badan & foto progress) dan emosional (quality time bersama orang tersayang dan keluarga) guna mencegah risiko *burnout*.
 
 ---
 
@@ -314,7 +314,7 @@ CREATE TABLE system_logs (
 * **Program Latihan Mingguan**: Pengguna mengatur jadwal latihan per hari (Senin–Minggu) dengan fokus area dan target (`workout_programs`). Program ini yang tampil sebagai checklist/reminder harian di dashboard.
 * **Sesi Latihan & Foto Progress**: Setiap kali mencatat sesi gym di `energy_logs` (log_type = 'gym'), pengguna bisa opsional upload foto progress tubuh, yang tersimpan di `progress_photos` beserta berat badan saat itu untuk konteks. Foto divalidasi tipe file gambar dan ukuran maksimum di sisi server sebelum disimpan ke `writable/uploads/progress_photos/`.
 * **Grafik Progress**: Halaman Body Metrics menampilkan grafik tren berat badan (line chart, Chart.js) dari `weight_logs`, serta galeri foto progress yang diurutkan berdasarkan tanggal supaya perubahan bentuk badan terlihat berjalannya waktu.
-* **Quality Time Tracker**: Modul untuk mencatat aktivitas *quality time* bersama pasangan (Kunti Nafi'ah) dan keluarga, dengan durasi dan intensitas, tetap tersimpan di `energy_logs` (log_type = 'quality_time').
+* **Quality Time Tracker**: Modul untuk mencatat aktivitas *quality time* bersama pasangan dan keluarga, dengan durasi dan intensitas, tetap tersimpan di `energy_logs` (log_type = 'quality_time').
 * **Aturan Khusus**: Setiap aktivitas energi (gym maupun quality time) wajib mencatat estimasi `duration_hours` untuk kalkulasi Alignment Index. Berat badan TIDAK dihitung sebagai bagian Alignment Index — hanya dipakai untuk grafik progress pribadi.
 
 ### Modul 6: Unified Dashboard — The Brain *(direvisi visual & formula akademik)*
@@ -327,7 +327,7 @@ CREATE TABLE system_logs (
   `Academic Score = (60% × Task Completion Rate Semester Aktif) + (40% × min(1, CPL KK1 current_score ÷ target_score))`
 
   *(Career Score, Reputation Score, dan Energy Score mengikuti pola task/log completion rate yang sudah berjalan di v1.0.0 — tidak berubah.)*
-* **Burnout Risk Assessment**: Menampilkan risiko burnout berdasarkan frekuensi aktivitas, durasi, dan intensitas. Jika dalam 7 hari terakhir akumulasi jam kerja Akademik + Karier > 40 jam, namun jam pilar Energi (Gym + Quality Time) < 5 jam, dashboard akan memicu peringatan Toastify merah berbunyi: "Warning: High Burnout Risk. Ambil jeda dan jadwalkan quality time bersama Kunti Nafi'ah / Keluarga / Teman."
+* **Burnout Risk Assessment**: Menampilkan risiko burnout berdasarkan frekuensi aktivitas, durasi, dan intensitas. Jika dalam 7 hari terakhir akumulasi jam kerja Akademik + Karier > 40 jam, namun jam pilar Energi (Gym + Quality Time) < 5 jam, dashboard akan memicu peringatan Toastify merah berbunyi: "Warning: High Burnout Risk. Ambil jeda dan jadwalkan quality time bersama Orang Tersayang / Keluarga / Teman."
 * **SKS & IPK Overview (BARU)**: Ringkasan kecil di dashboard menampilkan progres total SKS (X/144) dan IPK kumulatif, sebagai konteks jangka panjang di luar Growth Compass.
 * **Quick Capture**: Tombol di sudut kanan atas untuk menambahkan tugas/aktivitas secara instan tanpa harus berpindah modul. Input minimal: `title`, `pillar_category`, `due_date`. Input opsional: `course_id` (jika akademik, otomatis difilter ke semester aktif), `duration_hours`.
 

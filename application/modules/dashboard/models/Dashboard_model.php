@@ -282,7 +282,7 @@ class Dashboard_model extends MY_Model
 
         if ($work_hours > 40 && $energy_hours < 5) {
             $level   = 'high';
-            $message = 'Warning: High Burnout Risk. Ambil jeda dan jadwalkan quality time bersama Kunti Nafi\'ah / Keluarga / Teman.';
+            $message = 'Warning: High Burnout Risk. Ambil jeda dan jadwalkan quality time bersama Orang Tersayang / Pasangan / Keluarga.';
         } elseif ($work_hours > 30 && $energy_hours < 8) {
             $level   = 'medium';
             $message = 'Perhatian: Aktivitas kerja tinggi. Pastikan waktu istirahat dan energi cukup.';
