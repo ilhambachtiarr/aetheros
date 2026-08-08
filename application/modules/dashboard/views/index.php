@@ -37,9 +37,9 @@ $si = $sks_ipk;
         <div class="col-lg-7">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                 <span style="background:var(--accent-gold-soft);color:var(--accent-gold);border:1px solid var(--accent-gold-glow);font-size:.72rem;font-weight:700;padding:.28rem .7rem;border-radius:20px;font-family:var(--font-mono);">
-                    ATHENA OS v2.0
+                    AETHER OS
                 </span>
-                <span style="font-size:.78rem;color:var(--text-muted);">Personal Growth OS</span>
+                <span style="font-size:.78rem;color:var(--text-muted);">Personal Growth Operating System</span>
                 <span title="Bobot Alignment Index aktif — ubah di Settings › Alignment Weight"
                       style="cursor:help;background:var(--pillar-academic-soft);color:var(--pillar-academic);border:1px solid var(--pillar-academic-glow);font-size:.68rem;font-weight:600;padding:.22rem .6rem;border-radius:20px;">
                     ⚖️ <?php echo htmlspecialchars($compass['weights_used']['label'] ?? 'Default'); ?>
