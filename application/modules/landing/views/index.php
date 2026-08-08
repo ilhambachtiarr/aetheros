@@ -55,7 +55,7 @@
     <div class="container text-center position-relative" style="z-index:1;">
         <div class="d-inline-flex align-items-center gap-2 mb-3 px-3 py-1.5"
              style="background:var(--accent-gold-soft);color:var(--accent-gold);border:1px solid var(--accent-gold-glow);border-radius:30px;font-size:.82rem;font-weight:700;">
-            <span>🚀 AETHER OS v2.0</span>
+            <span>🚀 AETHER OS</span>
             <span style="opacity:.6;">|</span>
             <span>Personal Growth Operating System</span>
         </div>
