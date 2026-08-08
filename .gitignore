@@ -1,0 +1,52 @@
+.DS_Store
+
+# CodeIgniter cache & logs
+application/cache/*
+!application/cache/index.html
+
+application/logs/*
+!application/logs/index.html
+
+!application/*/.htaccess
+
+composer.lock
+tests/mocks/database/ci_test.sqlite
+
+user_guide_src/build/*
+user_guide_src/cilexer/build/*
+user_guide_src/cilexer/dist/*
+user_guide_src/cilexer/pycilexer.egg-info/*
+/vendor/
+
+# IDE Files
+/nbproject/
+.idea/*
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+/tests/tests/
+/tests/results/
+
+# Environment & production secrets (NEVER commit these)
+.env
+.env.production
+.env.local
+application/config/env.php
+application/config/production.php
+
+# User uploaded files (photos, etc.) - keep directory structure via .gitkeep
+writable/uploads/progress_photos/*
+!writable/uploads/progress_photos/.gitkeep
+
+# Session files (written at runtime)
+writable/sessions/*
+!writable/sessions/.gitkeep
+
+# Documentation files bukan bagian dari source code deploy
+grep.exe.stackdump
+roadmap-bug-bounty-yeswehack.md
+antigravity-commands*.md
+ATHENAOS_V2_PRODUCT_IMPROVEMENT.md
+AGENTS_V2_ADDENDUM.md

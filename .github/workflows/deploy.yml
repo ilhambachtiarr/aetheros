@@ -1,0 +1,53 @@
+name: "Deploy AthenaOS to InfinityFree"
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: FTP Deploy to InfinityFree
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Inject production environment config
+        run: |
+          cat > application/config/env.php << 'ENVEOF'
+          <?php
+          define('DB_HOST', '${{ secrets.DB_HOST }}');
+          define('DB_USER', '${{ secrets.DB_USER }}');
+          define('DB_PASS', '${{ secrets.DB_PASS }}');
+          define('DB_NAME', '${{ secrets.DB_NAME }}');
+          ENVEOF
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/
+          protocol: ftp
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .env
+            .env.*
+            grep.exe.stackdump
+            database/**
+            writable/sessions/*
+            writable/uploads/progress_photos/*
+            roadmap-bug-bounty-yeswehack.md
+            antigravity-commands*.md
+            ATHENAOS_V2_PRODUCT_IMPROVEMENT.md
+            AGENTS_V2_ADDENDUM.md
+
+      - name: Deploy complete
+        run: echo "AthenaOS deployed successfully to InfinityFree!"
